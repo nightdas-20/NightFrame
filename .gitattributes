@@ -1,0 +1,2 @@
+# Keep Windows line endings exactly as they are (the .bat/.ps1 launcher needs CRLF)
+*.bat -text
