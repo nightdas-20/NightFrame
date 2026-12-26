@@ -961,7 +961,7 @@ $script:UiOk = $true
 } catch { $script:UiErr = $_.Exception.Message }
 
 # ---------------------------------------------------------------- state ----
-$script:AppVer    = '3.0'
+$script:AppVer    = '3.1'
 $script:AutoLock  = $false
 $script:Locked    = @{}
 $script:Author    = 'NiGhTDaS'
@@ -1864,7 +1864,7 @@ $script:SvcCatalog = @(
     # Fix: AMD External Events is needed for FreeSync / fullscreen games - re-enable it when someone disabled it
     @{ D = '^AMD External Events Utility$'; T = 'Automatic'; R = $true; G = 'Fix'; Fix = $true; W = 'AMD driver helper - FreeSync and fullscreen games depend on it'; B = 'Nothing - turning it back ON restores FreeSync behaviour' }
 )
-$script:SvcProtected = '^(AsusFanControlService|Audiosrv|AudioEndpointBuilder|RtkAudioUniversalService|DtsApo4Service|Dnscache|Dhcp|mpssvc|BFE|WinDefend|wscsvc|EventLog|RpcSs|RpcEptMapper|DcomLaunch|LSM|Power|PlugPlay|ProfSvc|Schedule|nsi|netprofm|NlaSvc|Winmgmt|CryptSvc|SamSs|BrokerInfrastructure|UserManager|CoreMessagingRegistrar|StateRepository|AppXSvc)$'
+$script:SvcProtected = '^(AsusFanControlService|Audiosrv|AudioEndpointBuilder|RtkAudioUniversalService|DtsApo4Service|Dnscache|Dhcp|mpssvc|BFE|WinDefend|wscsvc|EventLog|RpcSs|RpcEptMapper|DcomLaunch|LSM|Power|PlugPlay|ProfSvc|Schedule|nsi|netprofm|NlaSvc|Winmgmt|CryptSvc|SamSs|BrokerInfrastructure|UserManager|CoreMessagingRegistrar|StateRepository|AppXSvc|vgc|vgk|BEService|BEDaisy|EasyAntiCheat|EasyAntiCheat_EOS|FACEIT|FACEITService|ESEADriver2|TPM|KeyIso)$'
 $script:StartMap = @{ 'Automatic' = 2; 'Manual' = 3; 'Disabled' = 4 }
 
 function Get-ServiceRows {
@@ -2693,10 +2693,20 @@ $script:HelpHtml = @'
 <li>ผลที่ได้จริง: service ส่วนใหญ่ตอนว่างกิน CPU น้อยมาก ตัวที่กินจริงคือโปรแกรมของผู้ผลิต (Armoury Crate, RGB) และ updater — ดูตัวเลขในคอลัมน์ CPU % / RAM MB ก่อนตัดสินใจ</li>
 </ul>
 
-<h2><span class="n">&#9673;</span>หน้าตาใหม่ v3.0</h2>
+<h2><span class="n">&#9889;</span>Valorant / PUBG (v3.1)</h2>
+<p>ปุ่มใหญ่ตรงกลางหน้า Home กดครั้งเดียว แล้วอ่านรายงานที่ขึ้นมา</p>
+<ul>
+<li><b>ทำอะไรให้:</b> แก้ค่าเสียจากโปรแกรมเพิ่ม FPS เก่า · ใช้ tweak ที่แนะนำทั้งหมด (Windows, CPU, RAM, เมาส์, เน็ต) · ให้ VALORANT และ PUBG เปิดด้วย priority สูงทุกครั้ง · บังคับใช้การ์ดจอแรง · ปิด fullscreen optimizations ของสองเกมนี้ (ได้ Fullscreen แท้ หน่วงน้อยกว่า)</li>
+<li><b>ปลอดภัยกับ anti-cheat:</b> ไม่แตะไฟล์เกม ไม่เข้าไปยุ่งกับเกมที่เปิดอยู่ (ไม่ตั้ง priority / ไม่ล็อกคอร์ตอนเล่น) ใช้วิธีของ Windows ที่เกมอ่านเองตอนเปิด · service ของ Vanguard (vgc, vgk), BattlEye, EasyAntiCheat, FACEIT ถูกล็อกไว้ ปิดจากหน้า Services ไม่ได้</li>
+<li><b>เช็ก Vanguard:</b> บอกว่า TPM 2.0, Secure Boot, VBS เปิดอยู่ไหม — NightFrame ไม่ปิดของพวกนี้ ถ้าปิดอยู่ VALORANT บน Windows 11 จะเปิดไม่ได้ (VAN 9001 / 9003) ให้เปิดใน BIOS</li>
+<li><b>ตั้งในเกมเอง:</b> รายงานบอกค่าที่ควรตั้งใน VALORANT และ PUBG (Fullscreen, Reflex หรือ Anti-Lag 2, V-Sync ปิด, จำกัด FPS ต่ำกว่า Hz นิดหน่อยถ้าใช้ FreeSync) โปรแกรมไม่เขียนทับค่ากราฟิกในเกมให้</li>
+<li><b>คืนค่า:</b> Restore all คืนทุกอย่างที่ปุ่มนี้ทำ</li>
+</ul>
+
+<h2><span class="n">&#9673;</span>หน้าตาใหม่ v3.0+</h2>
 <ul>
 <li><b>เมนูด้านซ้าย:</b> Home · Live monitor · Tweaks · Services · Apps · PC check · Log · Help</li>
-<li><b>Home:</b> ปุ่มใหญ่ 2 ปุ่ม — <b>ONE-CLICK FiveM</b> (ปรับทุกอย่างสำหรับ FiveM แล้วเปิดเกมให้) และ <b>Optimize this PC</b> (ปรับสำหรับทุกเกม) · ทางลัด CPU &amp; RAM, Old tweaks, Clean RAM, FiveM options · สวิตช์ล็อก FiveM / ล้างแรมอัตโนมัติ · ค่า CPU RAM GPU สด</li>
+<li><b>Home:</b> ปุ่มใหญ่ 3 ปุ่ม — <b>ONE-CLICK FiveM</b> (ปรับทุกอย่างสำหรับ FiveM แล้วเปิดเกมให้), <b>Valorant / PUBG</b> และ <b>Optimize this PC</b> (ปรับสำหรับทุกเกม) · ทางลัด CPU &amp; RAM, Old tweaks, Clean RAM, FiveM options · สวิตช์ล็อก FiveM / ล้างแรมอัตโนมัติ · ค่า CPU RAM GPU สด</li>
 <li><b>ด้านล่างเมนูซ้าย:</b> เลือกโปรไฟล์ (Gaming / Gaming + Streaming), Rescan และ <b>Restore all</b> (คืนค่าทุกอย่าง)</li>
 <li>ปุ่มเดิมทุกปุ่มยังอยู่ แค่ย้ายที่: Combat check / Ping test อยู่ในหน้า PC check</li>
 </ul>
@@ -3859,6 +3869,148 @@ function Invoke-FiveMOptimize([hashtable]$Opt = $null, [bool]$OneTap = $false) {
     if ($OneTap -and -not (Get-FiveMAllProcs).Count) { [void](Start-FiveMGame) }
 }
 
+# ------------------------------------------------- Valorant / PUBG ----
+# Kernel anti-cheat games (Vanguard, BattlEye, EAC, Ricochet, ACE): NightFrame never opens the running game
+# process. Priority is set the Windows way (Image File Execution Options, read by Windows at launch).
+$script:AcGameRx = '^(VALORANT-Win64-Shipping|TslGame|FortniteClient-Win64-Shipping|r5apex|r5apex_dx12|RainbowSix|RainbowSix_Vulkan|cod|ModernWarfare|BlackOps.*|Warzone.*|DeltaForceClient-Win64-Shipping|EscapeFromTarkov|bf2042|bf6|Marvel-Win64-Shipping)$'
+
+function Get-UninstallLocation([string]$NameRx) {
+    $roots = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall', 'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall', 'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall'
+    foreach ($r in $roots) {
+        foreach ($k in @(Get-ChildItem -LiteralPath $r -ErrorAction SilentlyContinue)) {
+            $dn = [string]$k.GetValue('DisplayName', ''); $id = $k.PSChildName
+            if ($dn -match $NameRx -or $id -match $NameRx) {
+                $loc = [string]$k.GetValue('InstallLocation', '')
+                if ($loc -and (Test-Path -LiteralPath $loc)) { return $loc.TrimEnd('\') }
+            }
+        }
+    }
+    return $null
+}
+
+function Get-SteamLibraries {
+    $libs = @()
+    $sp = [string](Get-RegValue 'HKCU:\Software\Valve\Steam' 'SteamPath' '')
+    if (-not $sp) { $sp = [string](Get-RegValue 'HKLM:\SOFTWARE\WOW6432Node\Valve\Steam' 'InstallPath' '') }
+    if ($sp) {
+        $sp = $sp -replace '/', '\'
+        $libs += $sp
+        $vdf = Join-Path $sp 'steamapps\libraryfolders.vdf'
+        if (Test-Path -LiteralPath $vdf) {
+            foreach ($m in [regex]::Matches([IO.File]::ReadAllText($vdf), '"path"\s+"([^"]+)"')) { $libs += ($m.Groups[1].Value -replace '\\\\', '\') }
+        }
+    }
+    return @($libs | Select-Object -Unique)
+}
+
+# Installed competitive games: name, exe file name (for IFEO), full path (for GPU / fullscreen settings)
+function Get-CompGames {
+    $list = New-Object System.Collections.Generic.List[object]
+    $val = Get-UninstallLocation '^(VALORANT|Riot Game valorant\.live)'
+    if (-not $val) { foreach ($d in 'C:\Riot Games\VALORANT\live', 'D:\Riot Games\VALORANT\live', 'E:\Riot Games\VALORANT\live') { if (Test-Path -LiteralPath $d) { $val = $d; break } } }
+    $vexe = if ($val) { Join-Path $val 'ShooterGame\Binaries\Win64\VALORANT-Win64-Shipping.exe' } else { $null }
+    $list.Add([pscustomobject]@{ Name = 'VALORANT'; Exe = 'VALORANT-Win64-Shipping.exe'; Path = $(if ($vexe -and (Test-Path -LiteralPath $vexe)) { $vexe } else { $null }); AntiCheat = 'Riot Vanguard' })
+    $pexe = $null
+    $ploc = Get-UninstallLocation '^(PUBG: BATTLEGROUNDS|Steam App 578080)$'
+    if ($ploc) { $c = Join-Path $ploc 'TslGame\Binaries\Win64\TslGame.exe'; if (Test-Path -LiteralPath $c) { $pexe = $c } }
+    if (-not $pexe) {
+        foreach ($l in Get-SteamLibraries) { $c = Join-Path $l 'steamapps\common\PUBG\TslGame\Binaries\Win64\TslGame.exe'; if (Test-Path -LiteralPath $c) { $pexe = $c; break } }
+    }
+    $list.Add([pscustomobject]@{ Name = 'PUBG: BATTLEGROUNDS'; Exe = 'TslGame.exe'; Path = $pexe; AntiCheat = 'BattlEye' })
+    return $list
+}
+
+# What the anti-cheat needs from Windows (read only - NightFrame never turns security features off)
+function Get-AntiCheatCheck {
+    $L = New-Object System.Collections.Generic.List[string]
+    try { $tpm = Get-Tpm -ErrorAction Stop
+        $L.Add($(if ($tpm.TpmPresent -and $tpm.TpmReady) { '[OK] TPM 2.0 ready (Vanguard needs it on Windows 11, and from 11 Dec 2026 for Ascendant+ on Windows 10)' } else { '[!] TPM not ready: turn on Intel PTT / AMD fTPM in the BIOS - VALORANT will not start without it on Windows 11' }))
+    } catch { $L.Add('[i] TPM state could not be read') }
+    try { $sb = Confirm-SecureBootUEFI -ErrorAction Stop
+        $L.Add($(if ($sb) { '[OK] Secure Boot on' } else { '[!] Secure Boot OFF: VALORANT shows VAN 9003 on Windows 11 - turn it on in the BIOS (UEFI mode)' }))
+    } catch { $L.Add('[i] Secure Boot: not a UEFI system or state unknown (VALORANT on Windows 11 needs UEFI + Secure Boot)') }
+    foreach ($s in @(@('vgc', 'Riot Vanguard service'), @('vgk', 'Riot Vanguard driver'), @('BEService', 'BattlEye service (PUBG)'))) {
+        $st = Get-RegValue "HKLM:\SYSTEM\CurrentControlSet\Services\$($s[0])" 'Start' $null
+        if ($null -eq $st) { if ($s[0] -ne 'BEService') { $L.Add("[i] $($s[1]) not installed (installs with the game)") } }
+        elseif ([int]$st -eq 4) { $L.Add("[!] $($s[1]) is set to Disabled - if you did not turn it off yourself, an old tweak pack did. The game will ask for a restart / repair: Riot Client or Steam > Verify files") }
+        else { $L.Add("[OK] $($s[1]) present and not disabled") }
+    }
+    if ($script:Snap -and $script:Snap.VBS) { $L.Add('[i] VBS / Memory Integrity is ON: keep it - Vanguard On-Demand mode needs VBS + HVCI + IOMMU on Windows 11 25H2') }
+    else { $L.Add('[i] VBS / Memory Integrity is off: fine for normal Vanguard; only Vanguard On-Demand mode needs it on') }
+    return $L
+}
+
+function Invoke-CompOptimize {
+    if ($script:Busy) { return }
+    if (-not $script:Snap) { Invoke-Scan }
+    $games = @(Get-CompGames)
+    $found = @($games | Where-Object { $_.Path })
+    $prof = [string]$cbProfile.SelectedItem
+    $msg = "OPTIMIZE FOR VALORANT / PUBG will:`n`n" +
+        " 1. Fix harmful leftovers of old tweak packs`n" +
+        " 2. Apply every RECOMMENDED Windows / CPU / RAM / input / network tweak`n" +
+        " 3. VALORANT + PUBG: high priority at every launch, high-performance GPU, true exclusive Fullscreen`n" +
+        " 4. Check TPM / Secure Boot / anti-cheat services (nothing is switched off)`n`n" +
+        "Found: " + $(if ($found.Count) { ($found | ForEach-Object { $_.Name }) -join ', ' } else { 'no install found (priority is still set by program name)' }) + "`n`n" +
+        "Anti-cheat safe: NightFrame never touches the game files or the running game.`nA backup is saved first - Restore all undoes it. Continue?"
+    if ((Show-Msg $msg 'YesNo' 'Question') -ne 'Yes') { return }
+    Invoke-Scan
+    Write-Log "===== OPTIMIZE FOR VALORANT / PUBG ($prof) ====="
+    $done = New-Object System.Collections.Generic.List[string]
+    $script:NeedReboot = $false
+    $script:NicTouched = $false
+    $bad = @(); try { $bad = @(Get-OldTweakAudit | Where-Object { $_.Level -eq 'BAD' }) } catch {}
+    foreach ($x in $bad) { try { & $x.Fix; Write-Log ('  - old tweak fixed: ' + $x.FixText) } catch { Write-Log ('  ! ' + $_.Exception.Message) } }
+    if ($script:NicTouched) { foreach ($a in Get-WiredAdapters) { try { Restart-NetAdapter -Name $a.Name -Confirm:$false -ErrorAction Stop } catch {} } }
+    $done.Add(('{0} harmful old-tweak value(s) fixed' -f $bad.Count))
+    Fill-Tweaks
+    Set-Status 'Valorant / PUBG: applying Windows gaming tweaks...'
+    if (Invoke-ApplyTweaks $true $true) { $done.Add('Windows gaming + input-lag tweaks') } else { $done.Add('Windows tweaks were already applied') }
+    $cls = if ($prof -eq 'Gaming + Streaming') { 6 } else { 3 }   # 6 = Above normal, 3 = High
+    $lay = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers'
+    foreach ($g in $games) {
+        Set-Reg "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\$($g.Exe)\PerfOptions" 'CpuPriorityClass' $cls
+        $line = "$($g.Name): $(if ($cls -eq 3) { 'High' } else { 'Above normal' }) priority at every launch"
+        if ($g.Path) {
+            Set-Reg 'HKCU:\Software\Microsoft\DirectX\UserGpuPreferences' $g.Path 'GpuPreference=2;' 'String'
+            $cur = [string](Get-RegValue $lay $g.Path '')
+            if ($cur -notmatch 'DISABLEDXMAXIMIZEDWINDOWEDMODE') { Set-Reg $lay $g.Path $(if ($cur) { ($cur.Trim() + ' DISABLEDXMAXIMIZEDWINDOWEDMODE') } else { '~ DISABLEDXMAXIMIZEDWINDOWEDMODE' }) 'String' }
+            $line += ', high-performance GPU, exclusive Fullscreen'
+        } else { $line += ' (game folder not found: GPU / Fullscreen steps skipped)' }
+        $done.Add($line); Write-Log "  - $line"
+    }
+    $f = Save-Journal; if ($f) { Write-Log "Backup saved: $f" }
+    $ac = Get-AntiCheatCheck
+    $hz = if ($script:Snap -and $script:Snap.MainGPU) { [int]$script:Snap.MainGPU.Hz } else { 0 }
+    $cap = if ($hz -gt 60) { "$($hz - 3)" } else { 'refresh - 3' }
+    $isAmd = $script:Snap -and $script:Snap.MainGPU -and $script:Snap.MainGPU.Vendor -eq 'AMD'
+    $L = New-Object System.Collections.Generic.List[string]
+    $L.Add('=== VALORANT / PUBG OPTIMIZATION DONE ===')
+    foreach ($d in $done) { $L.Add('[OK] ' + $d) }
+    $L.Add(''); $L.Add('=== ANTI-CHEAT CHECK ==='); foreach ($a in $ac) { $L.Add($a) }
+    $L.Add(''); $L.Add('=== VALORANT (Settings > Video) ===')
+    $L.Add('[TIP] General > Display Mode: Fullscreen (exclusive) - lowest input lag')
+    $L.Add($(if ($isAmd) { '[TIP] Graphics Quality > AMD Anti-Lag 2: On (needs RDNA / RX 6000+; small gain on fast PCs, never worse)' } else { '[TIP] Graphics Quality > NVIDIA Reflex Low Latency: On (+ Boost only if your 1% lows stay steady)' }))
+    $L.Add('[TIP] Multithreaded Rendering: On  |  Material, Texture, Detail, UI quality: Low  |  Vignette, VSync, Bloom, Distortion, Cast Shadows: Off')
+    $L.Add('[TIP] Anti-Aliasing: MSAA 2x or None  |  Anisotropic Filtering: 4x  |  Improve Clarity: Off')
+    $L.Add("[TIP] Limit FPS: Off - or $cap with FreeSync / G-SYNC on")
+    $L.Add('[TIP] Stats > Network Buffering: Minimum (if your connection is stable)  |  General > Raw Input Buffer: On')
+    $L.Add(''); $L.Add('=== PUBG (Settings > Graphics) ===')
+    $L.Add('[TIP] Display Mode: Fullscreen  |  DirectX: DX11 Enhanced (DX12 is still beta: shader stutter)')
+    $L.Add('[TIP] Screen Scale: 100  |  FPP Camera FOV: 103  |  V-Sync, Motion Blur, Smoothed Framerate: Off')
+    $L.Add('[TIP] Anti-Aliasing and Textures: Medium or higher (sharp enemies)  |  Shadows, Effects, Foliage: Very Low  |  Post-Processing: Low  |  View Distance: Medium')
+    $L.Add($(if ($isAmd) { '[TIP] AMD: Adrenalin > Gaming > PUBG > Radeon Anti-Lag On, Radeon Chill / Boost Off' } else { '[TIP] NVIDIA Reflex: On + Boost' }))
+    $L.Add("[TIP] Cap FPS at $cap with FreeSync / G-SYNC, or leave it unlocked without adaptive sync")
+    $L.Add(''); $L.Add('=== GOOD TO KNOW ===')
+    $L.Add('[i] Auto-boost / core pin / Auto-lock never touch these games while they run - anti-cheat blocks it. Priority comes from Windows at launch instead.')
+    $L.Add('[i] Turn overlays off while playing (Medal, Overwolf, Discord, Steam, Radeon overlay) - fewer hooks = steadier frame times')
+    Show-NFReport 'Valorant / PUBG' ($L -join "`r`n")
+    Invoke-Scan
+    if ($script:NeedReboot) {
+        if ((Show-Msg 'Some changes need a restart. Restart now?' 'YesNo' 'Question') -eq 'Yes') { Restart-Computer -Force }
+    }
+}
+
 # ------------------------------------------------------------- colors ----
 $C_BG    = [Drawing.Color]::FromArgb(15, 17, 21)
 $C_PANEL = [Drawing.Color]::FromArgb(24, 27, 33)
@@ -4183,15 +4335,16 @@ $lblHomeSub.Text = ' '; $lblHomeSub.Font = New-Object Drawing.Font('Segoe UI', 1
 $lblHomeSub.ForeColor = $C_DIM; $lblHomeSub.AutoSize = $true; $lblHomeSub.UseMnemonic = $false; $lblHomeSub.Margin = New-Object Windows.Forms.Padding(2, 0, 0, 22)
 
 $bigRow = New-Object Windows.Forms.TableLayoutPanel
-$bigRow.ColumnCount = 2; $bigRow.RowCount = 1; $bigRow.Dock = 'Fill'; $bigRow.Height = 176; $bigRow.BackColor = $C_BG
+$bigRow.ColumnCount = 3; $bigRow.RowCount = 1; $bigRow.Dock = 'Fill'; $bigRow.Height = 176; $bigRow.BackColor = $C_BG
 $bigRow.Margin = New-Object Windows.Forms.Padding(0, 0, 0, 20)
-[void]$bigRow.ColumnStyles.Add((New-Object Windows.Forms.ColumnStyle([Windows.Forms.SizeType]::Percent, 50)))
-[void]$bigRow.ColumnStyles.Add((New-Object Windows.Forms.ColumnStyle([Windows.Forms.SizeType]::Percent, 50)))
+for ($i = 0; $i -lt 3; $i++) { [void]$bigRow.ColumnStyles.Add((New-Object Windows.Forms.ColumnStyle([Windows.Forms.SizeType]::Percent, 33.34))) }
 $btnOneTap   = New-Card 'ONE-CLICK FiveM' 'ปรับเครื่อง + กราฟิก FiveM ครบในคลิกเดียว แล้วเปิดเกมให้เลย' ([string][char]0xE7FC) $C_ACC $true
+$btnComp     = New-Card 'Valorant / PUBG' 'ลื่นสุด หน่วงน้อยสุด ปลอดภัยกับ Vanguard และ BattlEye' ([string][char]0xE945) $C_ORG $true
 $btnOneClick = New-Card 'Optimize this PC' 'ปรับ Windows ให้ทุกเกมลื่นขึ้น ตามที่เครื่องนี้แนะนำ' ([string][char]0xEC4A) $C_VIO $true
 if ($script:UiOk) { $btnOneTap.Badge = 'แนะนำ' }
-$btnOneTap.Margin = New-Object Windows.Forms.Padding(0, 0, 9, 0); $btnOneClick.Margin = New-Object Windows.Forms.Padding(9, 0, 0, 0)
-$bigRow.Controls.Add($btnOneTap, 0, 0); $bigRow.Controls.Add($btnOneClick, 1, 0)
+if ($script:UiOk) { $btnComp.Badge = 'ใหม่' }
+$btnOneTap.Margin = New-Object Windows.Forms.Padding(0, 0, 8, 0); $btnComp.Margin = New-Object Windows.Forms.Padding(4, 0, 4, 0); $btnOneClick.Margin = New-Object Windows.Forms.Padding(8, 0, 0, 0)
+$bigRow.Controls.Add($btnOneTap, 0, 0); $bigRow.Controls.Add($btnComp, 1, 0); $bigRow.Controls.Add($btnOneClick, 2, 0)
 
 $lblQuick = New-Object Windows.Forms.Label
 $lblQuick.Text = 'ทางลัด'; $lblQuick.Font = New-Object Drawing.Font('Segoe UI Semibold', 11); $lblQuick.ForeColor = $C_DIM
@@ -4560,6 +4713,13 @@ function Invoke-ApplyTweaks([bool]$Silent = $false, [bool]$Deferred = $false) {
 }
 
 function Set-ProcPriority($p, [string]$Cls) {
+    if ($p.Name -match $script:AcGameRx) {
+        $exe = if ($p.Path) { [IO.Path]::GetFileName($p.Path) } else { "$($p.Name).exe" }
+        $v = if ($Cls -eq 'High') { 3 } else { 6 }
+        Set-Reg "HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\$exe\PerfOptions" 'CpuPriorityClass' $v
+        Write-Log ("Anti-cheat game {0}: priority {1} set for its next launch (the running game is not touched)" -f $p.Name, $Cls)
+        return
+    }
     try {
         (Get-Process -Id $p.Id -ErrorAction Stop).PriorityClass = $Cls
         Write-Log ("Priority {0} -> {1} [{2}]" -f $Cls, $p.Name, $p.Id)
@@ -4717,13 +4877,17 @@ $btnFsoExe.Add_Click({
 
 $btnFiveM.Add_Click({ Invoke-FiveMOptimize })
 $btnFiveM1.Add_Click({ Invoke-FiveMOneTap })
+$btnComp.Add_Click({ Invoke-CompOptimize })
 $btnShortcut.Add_Click({ New-NFShortcut })
 $btnHpFolder.Add_Click({ Start-Process explorer.exe -ArgumentList "`"$script:AppDir`"" })
 $btnPin.Add_Click({
     if (-not (Get-PCoreMask)) { [void](Show-Msg 'Not needed on this CPU. Core pinning helps only Intel 12th-14th gen (P+E cores) on Windows 10 and AMD Ryzen 9 X3D (two CCDs).'); return }
     $sel = Get-SelectedProcs
     if (-not $sel) { [void](Show-Msg 'Select a game in the list first.'); return }
-    foreach ($p in $sel) { [void](Set-PCoreAffinity $p.Id $p.Name) }
+    foreach ($p in $sel) {
+        if ($p.Name -match $script:AcGameRx) { Write-Log "Skipped $($p.Name): anti-cheat game - core pinning is not used on it"; continue }
+        [void](Set-PCoreAffinity $p.Id $p.Name)
+    }
 })
 $btnKill.Add_Click({
     $sel = Get-SelectedProcs
